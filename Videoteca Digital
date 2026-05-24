@@ -1,0 +1,53 @@
+# ===================================================================== #
+# ESTUDIANTE: Fredy Antonio Gómez Mejía
+# CURSO: Fundamentos de Programación
+# PROGRAMA: Ingeniería Electrónica
+# FASE 5: Evaluación Final POA - Problema 4 (Videoteca Digital)
+# ===================================================================== #
+
+# 1. Matriz de datos iniciales (Requisito: al menos 7 títulos)
+# Estructura: [Título, Año de lanzamiento, Calificación (1-10), Género]
+videoteca = [
+    ["Inception", 2010, 8.8, "Ciencia Ficción"],
+    ["Interstellar", 2014, 8.6, "Ciencia Ficción"],
+    ["Parasite", 2019, 8.5, "Drama"],
+    ["The Batman", 2022, 7.8, "Acción"],
+    ["Dune: Part Two", 2024, 8.9, "Ciencia Ficción"],
+    ["Gladiator", 2000, 8.5, "Acción"],
+    ["Tenet", 2020, 7.3, "Acción"]
+]
+
+# 2. Módulo / Función requerida
+def contar_peliculas_populares(matriz_peliculas, umbral_calificacion, anio_limite):
+    """
+    Función que recorre la matriz y evalúa la lógica de negocio.
+    Retorna la cantidad total de coincidencias.
+    """
+    contador_coincidencias = 0
+    
+    # Recorremos cada fila de la matriz (cada película)
+    for pelicula in matriz_peliculas:
+        # Extracción correcta por posiciones: Año (índice 1) y Calificación (índice 2)
+        anio = pelicula[1]
+        calificacion = pelicula[2]
+        
+        # Lógica de negocio: Calificación >= umbral Y Año >= anio_limite
+        if calificacion >= umbral_calificacion and anio >= anio_limite:
+            contador_coincidencias += 1
+            
+    return contador_coincidencias
+
+# 3. Datos de prueba y salida (Llamado a la función)
+# Definimos los criterios de búsqueda (Ejemplo: Populares desde 2018 con nota >= 8.0)
+ano_criterio = 2018
+nota_criterio = 8.0
+
+resultado = contar_peliculas_populares(videoteca, nota_criterio, ano_criterio)
+
+# Mostrar el conteo total en consola
+print("==================================================")
+print("        RESULTADOS DE LA VIDEOTECA DIGITAL        ")
+print("==================================================")
+print(f"Criterio de búsqueda: Año >= {ano_criterio} y Calificación >= {nota_criterio}")
+print(f"Total de títulos que cumplen las condiciones: {resultado}")
+print("==================================================")
